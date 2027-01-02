@@ -2,6 +2,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cpSync } from 'node:fs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
@@ -27,6 +28,7 @@ export default defineConfig({
 
         rollupOptions: {
             input: {
+                index: resolve(root, 'index.html'),
                 auth: resolve(root, 'templates/auth.html'),
                 shop: resolve(root, 'templates/shop/index.html'),
                 admin: resolve(root, 'templates/admin/index.html'),
@@ -35,4 +37,22 @@ export default defineConfig({
             },
         },
     },
+
+    plugins: [
+        {
+            name: 'copy-statics',
+            closeBundle() {
+                cpSync(
+                    resolve(root, 'statics'),
+                    resolve(root, 'dist/statics'),
+                    {
+                        recursive: true,
+                        force: true,
+                        filter: source =>
+                            !source.endsWith('SmartRestaurantPrinterSetup.exe'),
+                    },
+                );
+            },
+        },
+    ],
 });

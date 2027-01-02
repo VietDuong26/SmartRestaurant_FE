@@ -1,12 +1,9 @@
 /**
  * Đường dẫn và định dạng dữ liệu của print local app.
  */
-import { Client } from '@stomp/stompjs';
 import { authorized } from './HttpClient.js';
 
 const AGENT_URL = 'http://127.0.0.1:9999';
-const WS_URL = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`;
-const WAIT = 10000;
 
 const offline = () => new Error('Không gọi được chương trình máy chủ in. Hãy mở chương trình trên máy này rồi thử lại.');
 

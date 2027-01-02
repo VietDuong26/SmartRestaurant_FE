@@ -1,5 +1,5 @@
 
-const API_ORIGIN = '';
+const API_ORIGIN = 'https://api.smartrestaurant.tech';
 export const BASE_URL = `${API_ORIGIN}/smart-restaurant/v1`
 
 const UI_URL = '/templates';
